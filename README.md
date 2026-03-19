@@ -95,12 +95,12 @@ conda create -n dllm python=3.10 -y
 conda activate dllm
 
 # install pytorch with CUDA 12.4 (other pytorch/cuda versions should also work)
-conda install cuda=12.4 -c nvidia
-pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+conda install cuda=12.4 -c nvidia -y
+uv pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
     --index-url https://download.pytorch.org/whl/cu124
 
 # install dllm package
-pip install -e .
+uv pip install -e .
 ```
 ### (optional) Evaluation setup
 
@@ -109,7 +109,7 @@ pip install -e .
 git submodule update --init --recursive
 
 # install submodule in editable mode with IFEval & Math dependencies
-pip install -e "lm-evaluation-harness[ifeval,math]"
+uv pip install -e "lm-evaluation-harness[ifeval,math]"
 ```
 
 ### (optional) Slurm setup
